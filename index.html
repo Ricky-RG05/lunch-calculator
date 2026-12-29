@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Was kostet ein Essenszuschuss? Rechner für 2027 (Case-Study-Demo)</title>
+<meta name="description" content="Demo-Rechner: monatliche Kosten eines Essenszuschusses für Ihr Team.">
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light; --page: #e9eef6; --ink: #16213a; --soft: #505c75; --line: #bcc7d9; --accent: #c23616; --mark: #ffd84d; --paper: #fff }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif }
+.banner { background: var(--ink); color: #fff; font-size: 15px; padding: 10px 20px; text-align: center }
+main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px }
+header { padding: 44px 0 32px }
+h1 { font-size: clamp(30px, 6vw, 50px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 14px; max-width: 17ch; text-wrap: balance }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 6px }
+p { margin: 0 0 12px } header p { font-size: 19px; color: var(--soft); max-width: 46ch; margin: 0 }
+.hint { color: var(--soft); font-size: 15px; margin: 4px 0 0 }
+.calc { display: grid; gap: 32px; align-items: start }
+.inputs { display: grid; gap: 28px }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+label, legend, .label { font-weight: 600; padding: 0 } output { font-variant-numeric: tabular-nums }
+.head output { font-size: 20px; font-weight: 700; white-space: nowrap }
+input, select, button { font: inherit; color: inherit }
+input[type=range] { width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer }
+input[type=text], input[type=email], select { width: 100%; min-height: 48px; padding: 10px 12px; margin-top: 6px; border: 1px solid #7d8aa3; border-radius: 6px; background: #fff }
+#people { max-width: 160px; font-size: 20px; font-weight: 700 }
+[aria-invalid=true] { border-color: var(--accent) !important; outline: 1px solid var(--accent) }
+:focus-visible { outline: 3px solid #1f5fd6; outline-offset: 2px }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px }
+.days label { position: relative; display: grid; place-items: center; min-height: 48px; background: #fff; border: 1px solid #7d8aa3; border-radius: 6px; cursor: pointer }
+.days input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer }
+.days label:has(:checked) { background: var(--ink); border-color: var(--ink); color: #fff } .days label:has(:focus-visible) { outline: 3px solid #1f5fd6; outline-offset: 2px }
+.receipt { background: var(--paper); padding: 26px 24px 34px;
+  --z: 12px; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100% }
+.receipt h2 { font-size: 18px; letter-spacing: 0; margin-bottom: 14px }
+dl { margin: 0 } dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0 } dt small { display: block; color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums }
+dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.total { border-top: 2px dashed var(--line); border-bottom: 2px dashed var(--line); margin: 12px 0; padding: 14px 0 }
+.total output { display: block; font-size: clamp(34px, 9vw, 46px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em }
+.total span { background: linear-gradient(transparent 62%, var(--mark) 62% 92%, transparent 92%) }
+.tax { font-weight: 600; margin: 14px 0 4px } .legal { font-size: 14px; color: var(--soft); margin: 14px 0 0 }
+.lead { background: #fff; border-radius: 10px; margin: 56px 0 0; padding: 32px 24px }
+.lead form { display: grid; gap: 20px; margin-top: 24px }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-weight: 400; cursor: pointer } .check input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--accent) }
+.test { background: var(--mark); border-radius: 6px; padding: 10px 14px; margin: 14px 0 0; font-weight: 600 }
+button { min-height: 52px; padding: 12px 26px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer }
+button:hover { background: #a02a0f } button:disabled { background: #6d7890; cursor: default }
+.error { color: #a52a0d; font-size: 15px; font-weight: 600; margin: 4px 0 0 } .error:empty { display: none }
+#answer { margin: 0; font-weight: 600 } #answer:empty { display: none }
+.trap { position: absolute; left: -9999px; height: 1px; overflow: hidden }
+details { border-top: 1px solid var(--line); padding-top: 16px } summary { cursor: pointer; font-weight: 600; min-height: 32px } details ul { margin: 8px 0 0; padding-left: 20px } details li { margin-bottom: 6px }
+footer { padding: 32px 20px 100px; color: var(--soft); font-size: 15px }
+.bar { position: fixed; inset: auto 0 0; background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); text-decoration: none; transition: transform .2s } .bar output { font-size: 21px; font-weight: 800 } .bar.off { transform: translateY(110%); visibility: hidden }
+@media (min-width: 820px) { .calc { grid-template-columns: 1fr 400px; gap: 64px } .receipt { position: sticky; top: 24px } .bar { display: none } .lead { padding: 40px } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px } footer { padding-bottom: 40px } }
+@media (max-width: 819px) { .two { display: grid; gap: 20px } button { width: 100% } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important } }
+</style>
+</head>
+<body>
+<div class="banner" role="note">Case-Study-Demo von Ricardo Ramirez Gutierrez. Keine offizielle Seite von Bella&amp;Bona.</div>
+<main>
+<header>
+  <h1>Was kostet ein Essenszuschuss für Ihr Team?</h1>
+  <p>Stellen Sie fünf Werte ein. Die Kosten pro Monat sehen Sie sofort, ohne Angaben zu Ihrer Person.</p>
+</header>
+
+<div class="calc">
+  <section class="inputs" aria-label="Ihre Angaben">
+    <div>
+      <label for="people">Personen vor Ort an einem normalen Tag</label><br>
+      <input id="people" type="text" inputmode="numeric" autocomplete="off" value="100" maxlength="5" aria-describedby="people-error">
+      <p class="error" id="people-error" role="alert"></p>
+    </div>
+    <fieldset>
+      <legend>Tage pro Woche mit Mittagessen im Büro</legend>
+      <div class="days">
+        <label><input type="radio" name="days" value="1">1</label><label><input type="radio" name="days" value="2">2</label><label><input type="radio" name="days" value="3" checked>3</label><label><input type="radio" name="days" value="4">4</label><label><input type="radio" name="days" value="5">5</label>
+      </div>
+    </fieldset>
+    <div>
+      <div class="head"><label for="participation">Wie viele essen mit?</label><output id="participation-out" for="participation"></output></div>
+      <input id="participation" type="range" min="10" max="100" step="5" value="60" aria-describedby="participation-hint">
+      <p class="hint" id="participation-hint">Das ist Ihre Annahme. Die echte Beteiligung zeigt sich erst im Alltag.</p>
+    </div>
+    <div>
+      <div class="head"><label for="price">Preis pro Essen</label><output id="price-out" for="price"></output></div>
+      <input id="price" type="range" min="7.9" max="10.4" step="0.1" value="9">
+    </div>
+    <div>
+      <div class="head"><label for="subsidy">Ihr Zuschuss pro Essen</label><output id="subsidy-out" for="subsidy"></output></div>
+      <input id="subsidy" type="range" min="0" max="7.8" step="0.1" value="4" aria-describedby="subsidy-hint">
+      <p class="hint" id="subsidy-hint"></p>
+    </div>
+  </section>
+
+  <section class="receipt" id="result" aria-label="Ergebnis">
+    <h2>Ihre Rechnung</h2>
+    <dl>
+      <div><dt>Essen pro Monat<small id="r-meals-how"></small></dt><dd id="r-meals"></dd></div>
+      <div><dt>Zuschuss<small id="r-subsidy-how"></small></dt><dd id="r-subsidy"></dd></div>
+      <div><dt>Pauschalsteuer<small id="r-tax-how"></small></dt><dd id="r-tax"></dd></div>
+    </dl>
+    <div class="total">Kosten pro Monat<output id="r-cost" aria-live="polite"></output></div>
+    <dl>
+      <div><dt>Pro Person vor Ort und Monat</dt><dd id="r-person"></dd></div>
+      <div><dt>Mitarbeitende zahlen pro Essen</dt><dd id="r-pays"></dd></div>
+    </dl>
+    <p class="tax" id="r-tax-note"></p>
+    <p class="legal">Vereinfachte Rechnung mit den Werten für 2027, ohne Kirchensteuer. Keine Steuerberatung. Bitte klären Sie die Details mit Ihrer Lohnbuchhaltung.</p>
+  </section>
+</div>
+
+<section class="lead" id="auswertung">
+  <h2>Auswertung per E-Mail</h2>
+  <p>Sie bekommen diese Rechnung mit einer kurzen Erklärung, zum Beispiel für das Gespräch mit der Geschäftsführung.</p>
+  <p class="test">Bitte nur Testdaten eingeben. Damit die E-Mail ankommt, brauchen Sie aber eine eigene, echte Adresse.</p>
+  <form id="form" novalidate>
+    <div class="two">
+      <div><label for="name">Name</label><input id="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="name-error"><p class="error" id="name-error"></p></div>
+      <div><label for="company">Unternehmen</label><input id="company" type="text" autocomplete="organization" maxlength="80" required aria-describedby="company-error"><p class="error" id="company-error"></p></div>
+      <div><label for="email">Geschäftliche E-Mail</label><input id="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-error"><p class="error" id="email-error"></p></div>
+      <div><label for="people2">Personen vor Ort</label><input id="people2" type="text" inputmode="numeric" autocomplete="off" maxlength="5" required aria-describedby="people2-error"><p class="error" id="people2-error"></p></div>
+      <div><label for="role">Ihre Rolle (optional)</label><select id="role"><option value="">Bitte wählen</option><option value="office">Office Management</option><option value="hr">Personal (HR)</option><option value="finance">Finanzen</option><option value="management">Geschäftsführung</option><option value="other">Andere</option></select></div>
+      <div><label for="lunch">Mittagessen heute (optional)</label><select id="lunch"><option value="">Bitte wählen</option><option value="nothing">Kein Angebot</option><option value="own_canteen">Eigene Kantine</option><option value="canteen_unused">Kantine, die kaum genutzt wird</option><option value="vouchers">Essensgutscheine</option><option value="delivery">Lieferdienst</option><option value="other">Andere Lösung</option></select></div>
+      <div><label for="postcode">Postleitzahl (optional)</label><input id="postcode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-describedby="postcode-error"><p class="error" id="postcode-error"></p></div>
+    </div>
+    <div class="trap" aria-hidden="true"><label for="website">Bitte leer lassen</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div><label class="check"><input id="consent" type="checkbox" required aria-describedby="consent-error"><span>Ich möchte die Auswertung per E-Mail erhalten.</span></label><p class="error" id="consent-error"></p></div>
+    <label class="check"><input id="contact" type="checkbox"><span>Bella&amp;Bona darf mich zu einem kostenlosen Tasting kontaktieren. (optional)</span></label>
+    <div><button id="send" type="submit">Auswertung senden</button></div>
+    <p id="answer" role="status"></p>
+    <details>
+      <summary>Was mit Ihren Daten passiert</summary>
+      <ul>
+        <li><b>Was:</b> Ihre Angaben aus diesem Formular, die Werte aus dem Rechner, der Zeitpunkt und über welchen Link Sie gekommen sind.</li>
+        <li><b>Wozu:</b> um Ihnen die Auswertung zu schicken und in dieser Demo zu zeigen, wie eine Anfrage bearbeitet wird. Nur mit dem zweiten Häkchen wird vermerkt, dass ein Kontakt erlaubt ist.</li>
+        <li><b>Wo:</b> in einer privaten Google-Tabelle von Ricardo Ramirez Gutierrez, der diese Demo betreibt. E-Mail und Speicherung laufen über Google, auch außerhalb der EU.</li>
+        <li><b>Löschen:</b> Antworten Sie auf die E-Mail mit „Löschen“. So können Sie auch Ihre Einwilligung widerrufen.</li>
+        <li>Diese Seite setzt keine Cookies und misst keine Besuche. Sie liegt bei GitHub Pages; GitHub verarbeitet beim Aufruf Ihre IP-Adresse.</li>
+      </ul>
+    </details>
+  </form>
+</section>
+</main>
+<footer>
+  <p id="values"></p>
+</footer>
+<a class="bar off" href="#result"><span>Kosten pro Monat</span><output id="bar-cost"></output></a>
+
+<script>
+// The address of the Apps Script web app. It ends in /exec. While it is empty, the form is switched off.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzEcKbB4Wb_W_CmWSNbAG_ms_UeQBHY0Dla3yxOB_X6lwi7F3afKsn8aopUfbqwqPRa5Q/exec'
+
+// ---- calculation: start (the same block is in Code.gs; test.mjs checks that they are equal) ----
+const VALUES = {
+  year: 2027,
+  mealValue: 4.70,          // official value of a lunch (Sachbezugswert)
+  maxOnTop: 3.10,           // the employer may add this much: 7.80 per working day
+  wageTax: 0.25,            // flat-rate wage tax
+  solidarity: 0.055,        // on that tax
+  source: '17. Verordnung zur Änderung der SvEV, BGBl. 2026 I Nr. 324',
+}
+const LIMITS = { people: [1, 5000], days: [1, 5], participation: [10, 100], price: [7.90, 10.40], subsidy: [0, 7.80] }
+
+function calculate({ people, days, participation, price, subsidy }) {
+  const cents = euro => Math.round(euro * 100)                          // whole cents, so that 9.00 - 4.30 is exactly 4.70
+  const meals = people * participation * days * 52 / 12 / 100
+  const employeePays = (cents(price) - cents(subsidy)) / 100
+  const taxable = Math.max(0, cents(VALUES.mealValue) - cents(employeePays)) / 100
+  const taxPerMeal = taxable * VALUES.wageTax * (1 + VALUES.solidarity)
+  const monthlyCost = meals * (subsidy + taxPerMeal)
+  const taxFreeUpTo = Math.min(cents(price) - cents(VALUES.mealValue), cents(VALUES.mealValue) + cents(VALUES.maxOnTop)) / 100
+  return { meals, employeePays, taxPerMeal, monthlyCost, costPerPerson: monthlyCost / people, taxFreeUpTo }
+}
+// ---- calculation: end ----
+
+const $ = id => document.getElementById(id)
+const number = (digits, options) => { const f = new Intl.NumberFormat('de-DE', { minimumFractionDigits: digits, maximumFractionDigits: digits, ...options }); return n => f.format(n) }
+const euro = number(2, { style: 'currency', currency: 'EUR' }), euro4 = number(4, { style: 'currency', currency: 'EUR' }), whole = number(0)
+const PEOPLE_ERROR = `Bitte eine ganze Zahl von 1 bis ${whole(LIMITS.people[1])} eingeben.`
+
+function readPeople(text) {
+  const clean = text.trim().replace(/\.(?=\d{3}$)/, '')                  // "1.200" is fine
+  const n = /^\d+$/.test(clean) ? Number(clean) : NaN
+  return n >= LIMITS.people[0] && n <= LIMITS.people[1] ? n : null
+}
+const inputs = () => ({ people: readPeople($('people').value), days: Number(document.querySelector('[name=days]:checked').value), participation: Number($('participation').value), price: Number($('price').value), subsidy: Number($('subsidy').value) })
+
+function setError(id, text) {
+  $(id + '-error').textContent = text
+  text ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid')
+}
+
+function show() {
+  const i = inputs()
+  $('participation-out').textContent = i.participation + ' %'
+  $('price-out').textContent = euro(i.price)
+  $('subsidy-out').textContent = euro(i.subsidy)
+  const set = (id, text) => { if ($(id).textContent !== text) $(id).textContent = text }
+  setError('people', i.people ? '' : PEOPLE_ERROR)
+  if (!i.people) {
+    for (const id of ['r-meals', 'r-subsidy', 'r-tax', 'r-person', 'r-pays', 'r-cost', 'bar-cost']) $(id).textContent = '–'
+    for (const id of ['r-meals-how', 'r-subsidy-how', 'r-tax-how', 'r-tax-note', 'subsidy-hint']) $(id).textContent = ''
+    return
+  }
+  const r = calculate(i)
+  set('subsidy-hint', `Bei diesem Essenspreis fällt bis ${euro(r.taxFreeUpTo)} Zuschuss keine Pauschalsteuer an.`)
+  set('r-meals-how', `${whole(i.people)} Personen × ${i.participation} % × ${i.days} ${i.days === 1 ? 'Tag' : 'Tage'} ×\u00a052\u00a0÷\u00a012`)
+  set('r-meals', whole(r.meals))
+  set('r-subsidy-how', `${euro(i.subsidy)} pro Essen`)
+  set('r-subsidy', euro(r.meals * i.subsidy))
+  set('r-tax-how', r.taxPerMeal ? `${euro4(r.taxPerMeal)} pro Essen` : 'fällt nicht an')
+  set('r-tax', euro(r.meals * r.taxPerMeal))
+  if ($('r-cost').textContent !== euro(r.monthlyCost)) $('r-cost').innerHTML = `<span>${euro(r.monthlyCost)}</span>`
+  set('bar-cost', euro(r.monthlyCost))
+  set('r-person', euro(r.costPerPerson))
+  set('r-pays', euro(r.employeePays))
+  set('r-tax-note', r.taxPerMeal
+    ? `Pauschalsteuer fällt an: Mitarbeitende zahlen weniger als ${euro(VALUES.mealValue)} pro Essen. In dieser Rechnung übernehmen Sie die Steuer.`
+    : `Keine Pauschalsteuer: Mitarbeitende zahlen mindestens ${euro(VALUES.mealValue)} pro Essen selbst.`)
+}
+
+for (const id of ['participation', 'price', 'subsidy']) $(id).addEventListener('input', show)
+document.querySelectorAll('[name=days]').forEach(d => d.addEventListener('change', show))
+$('people').addEventListener('input', () => { $('people2').value = $('people').value; setError('people2', ''); show() })
+$('people2').addEventListener('input', () => { $('people').value = $('people2').value; setError('people2', ''); show() })
+$('people2').value = $('people').value
+$('values').textContent = `Werte für ${VALUES.year}: Sachbezugswert für ein Mittagessen ${euro(VALUES.mealValue)}, höchstens ${euro(VALUES.maxOnTop)} zusätzlich, zusammen ${euro(VALUES.mealValue + VALUES.maxOnTop)} pro Arbeitstag. Pauschalsteuer 25 % plus 5,5 % Solidaritätszuschlag darauf. Quelle: ${VALUES.source}.`
+show()
+if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('bar-cost').parentElement.classList.toggle('off', e.isIntersecting || e.boundingClientRect.top < 0)).observe($('r-cost'))
+
+// ---- form ----
+const CHECKS = {
+  name: v => v.trim().length >= 2 ? '' : 'Bitte Ihren Namen eingeben.',
+  company: v => v.trim().length >= 2 ? '' : 'Bitte Ihr Unternehmen eingeben.',
+  email: v => /^[A-Za-z0-9][\w.+-]*@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(v.trim()) ? '' : 'Bitte eine gültige E-Mail-Adresse eingeben.',
+  people2: v => readPeople(v) ? '' : PEOPLE_ERROR,
+  postcode: v => !v.trim() || /^\d{5}$/.test(v.trim()) ? '' : 'Bitte fünf Ziffern eingeben oder leer lassen.',
+}
+const ERRORS = {
+  invalid: 'Eine Angabe konnte nicht verarbeitet werden. Bitte prüfen Sie Ihre Eingaben.',
+  busy: 'Heute sind schon zu viele Anfragen eingegangen. Bitte versuchen Sie es morgen noch einmal.',
+}
+const FAILED = 'Das hat nicht geklappt. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.'
+const source = new URLSearchParams(location.search).get('src') || 'direct'
+
+for (const id of Object.keys(CHECKS)) $(id).addEventListener('blur', () => { if ($(id).value) setError(id, CHECKS[id]($(id).value)) })
+$('consent').addEventListener('change', () => setError('consent', ''))
+if (!ENDPOINT) { $('send').disabled = true; $('answer').textContent = 'Das Formular ist noch nicht verbunden. Der Rechner funktioniert schon.' }
+
+$('form').addEventListener('submit', async event => {
+  event.preventDefault()
+  if (!ENDPOINT || $('send').disabled) return
+  for (const id of Object.keys(CHECKS)) setError(id, CHECKS[id]($(id).value))
+  setError('consent', $('consent').checked ? '' : 'Bitte bestätigen, damit wir Ihnen die E-Mail schicken dürfen.')
+  const wrong = $('form').querySelector('[aria-invalid=true]')
+  if (wrong) { wrong.focus(); return }
+  $('send').disabled = true
+  $('send').textContent = 'Wird gesendet …'
+  $('answer').textContent = ''
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 30000)
+  let sent = false
+  try {
+    const value = id => $(id).value.trim()
+    const reply = await fetch(ENDPOINT, {                                 // text/plain: the browser then asks no permission first (no CORS preflight)
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal,
+      body: JSON.stringify({ ...inputs(), name: value('name'), company: value('company'), email: value('email'), role: value('role'), current_lunch: value('lunch'), postcode: value('postcode'),
+        consent: $('consent').checked, contact_allowed: $('contact').checked, source, website: value('website') }),
+    }).then(r => r.json())
+    sent = reply.ok
+    $('answer').textContent = !reply.ok ? ERRORS[reply.error] || FAILED
+      : reply.emailed ? 'Danke! Die Auswertung ist unterwegs. Bitte schauen Sie auch im Spam-Ordner nach.'
+      : 'Danke! Ihre Anfrage ist gespeichert, aber die E-Mail konnte heute nicht verschickt werden.'
+  } catch { $('answer').textContent = FAILED }
+  clearTimeout(timer)
+  $('send').textContent = sent ? 'Gesendet' : 'Auswertung senden'
+  $('send').disabled = sent
+})
+</script>
+</body>
+</html>
